@@ -151,7 +151,7 @@ The main view window lists all loaded torrents with respective status info. Exam
 
 ```
 *  ubuntu-5.10-install-i386.iso
-* Torrent:  161.6 /  617.2 MB Rate:   1.1 /  41.3 KB Uploaded:     5.1 MB [24%]  0d  3:09 [TI R: 0.03]
+* Torrent:  161.6 /  617.2 MB Rate:   1.1 /  41.3 KB Uploaded:     5.1 MB [24%]  0d  3:09 [TI R: 0.03 NULL]
 *
 ```
 
@@ -181,6 +181,8 @@ The main view window lists all loaded torrents with respective status info. Exam
 **R: 0.03**  
      Share ratio. 5.1 MB uploaded makes 3% of the 161.6 MB already downloaded.
 
+**NULL**  
+     If a throttle is set for this item (by pressing ``^T``), the name of that throttle, else nothing (i.e. the global throttle).
 
 Note that the estimated completion time does not take into account whether you turned off the download of individual files in the torrent. It just relies on the current download speed and total size of the torrent.
 
