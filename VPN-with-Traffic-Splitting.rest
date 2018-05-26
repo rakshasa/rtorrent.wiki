@@ -1,4 +1,4 @@
- VPN with Traffic Splitting
+VPN with Traffic Splitting
 =========================
 
 .. contents:: **Contents**
