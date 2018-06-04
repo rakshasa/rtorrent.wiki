@@ -46,7 +46,7 @@ from files in a ``config.d`` directory.
 #############################################################################
 
 # Instance layout (base paths)
-method.insert = cfg.basedir,  private|const|string, (cat,"/rtorrent/")
+method.insert = cfg.basedir,  private|const|string, (cat,"/home/USERNAME/rtorrent/")
 method.insert = cfg.download, private|const|string, (cat,(cfg.basedir),"download/")
 method.insert = cfg.logs,     private|const|string, (cat,(cfg.basedir),"log/")
 method.insert = cfg.logfile,  private|const|string, (cat,(cfg.logs),"rtorrent-",(system.time),".log")
