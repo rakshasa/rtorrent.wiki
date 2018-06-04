@@ -46,15 +46,20 @@ from files in a ``config.d`` directory.
 #############################################################################
 
 # Instance layout (base paths)
-method.insert = cfg.basedir, private|const|string, (cat,"/home/USERNAME/rtorrent/")
-method.insert = cfg.watch,   private|const|string, (cat,(cfg.basedir),"watch/")
-method.insert = cfg.logs,    private|const|string, (cat,(cfg.basedir),"log/")
-method.insert = cfg.logfile, private|const|string, (cat,(cfg.logs),"rtorrent-",(system.time),".log")
+method.insert = cfg.basedir,  private|const|string, (cat,"/rtorrent/")
+method.insert = cfg.download, private|const|string, (cat,(cfg.basedir),"download/")
+method.insert = cfg.logs,     private|const|string, (cat,(cfg.basedir),"log/")
+method.insert = cfg.logfile,  private|const|string, (cat,(cfg.logs),"rtorrent-",(system.time),".log")
+method.insert = cfg.session,  private|const|string, (cat,(cfg.basedir),".session/")
+method.insert = cfg.watch,    private|const|string, (cat,(cfg.basedir),"watch/")
 
 # Create instance directories
 execute.throw = bash, -c, (cat,\
     "builtin cd \"", (cfg.basedir), "\" ",\
-    "&& mkdir -p .session download log watch/{load,start}")
+    "&& mkdir -p \"",(cfg.download),"\" ",\
+    "\"",(cfg.logs),"\" ",\
+    "\"",(cfg.session),"\" ",\
+    "\"",(cfg.watch),"\"/{load,start}")
 
 # Listening port for incoming peer traffic (fixed; you can also randomize it)
 network.port_range.set = 50000-50000
@@ -91,8 +96,8 @@ pieces.memory.max.set = 1800M
 network.xmlrpc.size_limit.set = 4M
 
 # Basic operational settings (no need to change these)
-session.path.set = (cat, (cfg.basedir), ".session/")
-directory.default.set = (cat, (cfg.basedir), "download/")
+session.path.set = (cat, (cfg.session))
+directory.default.set = (cat, (cfg.download))
 log.execute = (cat, (cfg.logs), "execute.log")
 ##log.xmlrpc = (cat, (cfg.logs), "xmlrpc.log")
 execute.nothrow = bash, -c, (cat, "echo >",\
@@ -123,6 +128,12 @@ method.insert = d.session_file, simple, "cat=(session.path), (d.hash), .torrent"
 # Watch directories (add more as you like, but use unique schedule names)
 schedule2 = watch_start, 10, 10, ((load.start_verbose, (cat, (cfg.watch), "start/*.torrent")))
 schedule2 = watch_load, 11, 10, ((load.verbose, (cat, (cfg.watch), "load/*.torrent")))
+
+# Run the rTorrent process as a daemon in the background 
+# (and control via XMLRPC sockets)
+#system.daemon.set = true
+#network.scgi.open_local = (cat,(session.path),rtorrent.sock)
+#execute.nothrow = chmod,770,(cat,(session.path),rtorrent.sock)
 
 # Logging:
 #   Levels = critical error warn notice info debug
