@@ -55,6 +55,11 @@ The **rTorrent** bittorrent client uses ncurses and is ideal for use with [tmux]
  * http://rtorrent.net/downloads/libtorrent-0.13.6.tar.gz
  * http://rtorrent.net/downloads/rtorrent-0.9.6.tar.gz
 
+**Unstable Version**
+
+ * http://rtorrent.net/downloads/libtorrent-0.13.7.tar.gz
+ * http://rtorrent.net/downloads/rtorrent-0.9.7.tar.gz
+
 **All Versions**
 
  * http://rtorrent.net/downloads/
