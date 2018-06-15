@@ -279,7 +279,7 @@ If you have a dynamic IP address then the following can be used to update the IP
 
 ```ini
 # Get public IP address without the need of having dynamic DNS service, also works from behind NAT, through tunnel
-method.insert = get_public_ip_address, simple|private, "execute.capture=bash,-c,\"eval echo -n \$(dig TXT +short o-o.myaddr.l.google.com @ns1.google.com)\""
+method.insert = get_public_ip_address, simple|private, "execute.capture=bash,-c,\"eval echo -n \$(dig -4 TXT +short o-o.myaddr.l.google.com @ns1.google.com)\""
 # The IP address reported to the tracker. (ip) This handles dynamic IP's as well.
 schedule2 = ip_tick, 0, 1800, "network.local_address.set=(get_public_ip_address)"
 ```
