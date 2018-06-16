@@ -14,7 +14,7 @@ As of rTorrent ``0.9.0`` a large number of commands have had their names changed
 Deprecated aliases are **not** added when you pass rTorrent ``0.9.6`` the options ``-D -I`` on startup.
 Note that in versions below ``0.9.6`` these options behave differently.
 
-**As of version 0.9.7, those commands that weere deprecated since version 0.7.x are finally REMOVED.**
+**As of version 0.9.7, those commands that were deprecated since version 0.7.x are finally REMOVED.**
 Extension authors had ample time to react – open a ticket with *them*.
 Same goes for your broken config – just catch up to the rest of us (see below).
 
