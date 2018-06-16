@@ -13,8 +13,8 @@ Note that in versions below ``0.9.6`` these options behave differently.
 Extension authors had ample time to react – open a ticket with *them*.
 Same goes for your broken config – just catch up to the rest of us (see below).
 
-SED Scripts
------------
+SED Script to Help With Migrations
+----------------------------------
 
 Use this ``sed`` script on your config files, or on code, like shown in the example that follows.
 
