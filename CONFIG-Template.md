@@ -23,9 +23,9 @@ Use these commands to get a copy of the template to your disk (note that this **
 
 ```sh
 curl -Ls "https://raw.githubusercontent.com/wiki/rakshasa/rtorrent/CONFIG-Template.md" \
-    | sed -ne '/^######/,/^### END/p' \
+    | sed -ne "/^######/,/^### END/p" \
     | sed -re "s:/home/USERNAME:$HOME:" >~/.rtorrent.rc
-mkdir ~/rtorrent
+mkdir -p ~/rtorrent/
 ```
 
 Then (re-)start rTorrent.
@@ -73,6 +73,7 @@ network.port_random.set = no
 ## (conservative settings for 'private' trackers, change for 'public')
 dht.mode.set = disable
 protocol.pex.set = no
+
 trackers.use_udp.set = no
 
 
@@ -109,7 +110,7 @@ directory.default.set = (cat, (cfg.download))
 log.execute = (cat, (cfg.logs), "execute.log")
 #log.xmlrpc = (cat, (cfg.logs), "xmlrpc.log")
 execute.nothrow = sh, -c, (cat, "echo >",\
-    (session.path), "rtorrent.pid", " ", (system.pid))
+    (session.path), "rtorrent.pid", " ",(system.pid))
 
 
 ## Other operational settings (check & adapt)
