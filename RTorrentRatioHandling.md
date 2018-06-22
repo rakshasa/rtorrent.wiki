@@ -30,12 +30,12 @@ group.seeding.view
 group.seeding.ratio.command
 group.seeding.ratio.disable
 group.seeding.ratio.enable
-group.seeding.ratio.max
-group.seeding.ratio.max.set
-group.seeding.ratio.min
-group.seeding.ratio.min.set
-group.seeding.ratio.upload
-group.seeding.ratio.upload.set
+group2.seeding.ratio.max
+group2.seeding.ratio.max.set
+group2.seeding.ratio.min
+group2.seeding.ratio.min.set
+group2.seeding.ratio.upload
+group2.seeding.ratio.upload.set
 
 # The above commands can be called through:
 ratio.disable
