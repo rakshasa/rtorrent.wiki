@@ -371,6 +371,8 @@ Many variables can also be used as commands, however commands are not intended t
 | `d.throttle_name.set` | `d.set_throttle_name` | | Command |
 | `d.tied_to_file` | `d.get_tied_to_file` | | Variable |
 | `d.tied_to_file.set` | `d.set_tied_to_file` | | Command |
+| `d.timestamp.finished` | - | | Variable |
+| `d.timestamp.started` | - | | Variable |
 | `d.tracker_focus` | `d.get_tracker_focus` | | Variable |
 | `d.tracker_numwant` | `d.get_tracker_numwant` | | Variable |
 | `d.tracker_numwant.set` | `d.set_tracker_numwant` | | Command |
