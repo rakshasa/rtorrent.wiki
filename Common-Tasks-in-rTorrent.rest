@@ -355,8 +355,8 @@ All you need to have these settings in the config to be able to handle public to
 
 * change the 2 port settings to your liking
 
-  * TCP/UDP port for tracker communication
-  * UDP port for DHT
+  * TCP/UDP port for tracker communication: DHT requires open/forwarded port(s) to work with this/these port(s)!
+  * UDP port for DHT (DHT does not require open/forwarded port to work with this port)
 
 * don't forget to open / port forward the required ports / protocols in your firewall
 * magnet links doesn't work due to a bug if only encrypted connection is set! (e.g. ``protocol.encryption.set = require,require_RC4``)
