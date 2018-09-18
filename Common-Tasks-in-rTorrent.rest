@@ -226,23 +226,23 @@ The ``-n`` switch tells rtorrent not to load the default resource file, while th
 Using custom views
 ------------
 
-Show downloads currently uploading or downloading in active view. Update every 30 seconds.
+Show items either currently uploading or downloading in active view. Update every 30 seconds.
 
 .. code-block:: ini
 
-   schedule2 = filter_active,30,30,"view.filter = active,\"or={d.up_rate=,d.down_rate=}\""
+   schedule2 = filter_active,30,30,"view.filter = active,\"or={d.up.rate=,d.down.rate=}\""
 
-Show downloads currently downloading in active view. Update every 30 seconds.
-
-.. code-block:: ini
-
-   schedule2 = filter_active,30,30,"view.filter = active,d.down_rate="
-
-Show downloads currently uploading in active view. Update every 30 seconds.
+Show items currently downloading in active view. Update every 30 seconds.
 
 .. code-block:: ini
 
-   schedule2 = filter_active,30,30,"view.filter = active,d.up_rate="
+   schedule2 = filter_active,30,30,"view.filter = active,d.down.rate="
+
+Show items currently uploading in active view. Update every 30 seconds.
+
+.. code-block:: ini
+
+   schedule2 = filter_active,30,30,"view.filter = active,d.up.rate="
 
 Switch to a custom view with
 
