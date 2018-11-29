@@ -67,7 +67,7 @@ The **rTorrent** bittorrent client uses ncurses and is ideal for use with [tmux]
 
 ## Installation
 
-See the [[Installing]] wiki page for more information.
+See the [[Installing]] wiki page for more information on how to compile it, or check the [[Docker]] wiki page for a quick deploy.
 
 
 ## Packages
