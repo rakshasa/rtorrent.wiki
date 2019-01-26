@@ -5,6 +5,8 @@
 
 To use it, set the following option in your rtorrent.rc:
 
-> system.daemon = true
+```
+system.daemon.set=true = true
+```
 
 :bangbang: **TODO: This needs to get explained in more detail.**
