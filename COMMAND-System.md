@@ -1,5 +1,7 @@
 # The `system.*` Command Group
 
+WIP: see list here [
+Comprehensive list of rTorrent 0.9 commands](https://github.com/rakshasa/rtorrent/wiki/rTorrent-0.9-Comprehensive-Command-list-(WIP)#system)
 
 ## system.env=NAME (since 0.9.7)
 
