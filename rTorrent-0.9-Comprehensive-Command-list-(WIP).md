@@ -21,6 +21,7 @@ Many variables can also be used as commands, however commands are not intended t
 | ------- | ------------------- | ----------- | ---- |
 | `encoding.add` | `encoding_list` | Configure filename encodings | Command |
 | `keys.layout.set` | `key_layout` | Define keyboard layout for key bindings `<qwerty|azerty|qwertz|dvorak>` | Command |
+| `import` | | Import a config file (use from CLI and `-o`) | |
 
 ### Execution
 | Command | Deprecated Commands | Description | Type |
