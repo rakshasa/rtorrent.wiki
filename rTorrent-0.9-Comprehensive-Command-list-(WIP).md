@@ -262,6 +262,8 @@ Many variables can also be used as commands, however commands are not intended t
 | `system.file.split_size.set` | `set_split_file_size` | | Command |
 | `system.file.split_suffix` | `get_split_suffix` | | Variable |
 | `system.file.split_suffix.set` | `set_split_suffix` | | Command |
+| `system.daemon.set` | | Daemon mode | |
+| `system.<env>`.set` | | Query the value of an environment variable | |
 
 ### Load
 | Command | Deprecated Commands | Description | Type |
