@@ -19,7 +19,7 @@
    * [Max open files](#max-open-files)
    * [Networking tweaks](#networking-tweaks)
  * [Name resolving enhancements](#name-resolving-enhancements)
-   * [rTrorrent with c-ares](#rtrorrent-with-c-ares)
+   * [rTorrent with c-ares](#rtorrent-with-c-ares)
    * [Local DNS cache](#local-dns-cache)
  * [References](#references)
 
