@@ -106,9 +106,12 @@ This message is caused by deleting/modifying the downloaded file after a torrent
 | ------------- | ------------- |
 | right | Switch to selected view | 
 | left | Switch to view selection or back to main view | 
-| 1/2 | Adjust max uploads. | 
-| 3/4 | Adjust min peers. | 
-| 5/6 | Adjust max peers. | 
+| 1/2 | Adjust min uploads. | 
+| 3/4 | Adjust max uploads. | 
+| !/@ | Adjust min downloads. | 
+| #/$ | Adjust max downloads. | 
+| 5/6 | Adjust min peers. | 
+| 7/8 | Adjust max peers. | 
 | p | Display peer list | 
 | o | Display torrent info | 
 | i | Display file list | 
