@@ -84,7 +84,8 @@ rTorrent and libTorrent packages are both available for the following operating 
  * [ROSA](http://wiki.rosalab.ru/en/index.php/Main_Page) : Run `urpmi rtorrent`.
  * [SUSE Linux](http://suse.com/) : latest packages available from Packman for [libTorrent](http://packman.links2linux.de/package/libtorrent) and [rTorrent](http://packman.links2linux.de/package/rtorrent).
 
- * [ArchLinux](https://www.archlinux.org/) : The latest packages are available by installing with `pacman -S rtorrent`
+ * [Arch Linux](https://www.archlinux.org/) : The latest packages are available by installing with `pacman -S rtorrent`
+ * [Void Linux](https://voidlinux.org) : maintained version available in the x86-64 repository. Run `xbps-install -S rtorrent`
  * [Crux](https://crux.nu/) : in the [Crux Ports DB](https://crux.nu/portdb/?command=viewport&name=libtorrent&repo=contrib); see latest version on [libTorrent](https://crux.nu/gitweb/?p=ports/contrib.git;a=tree;f=libtorrent) and [rTorrent](https://crux.nu/gitweb/?p=ports/contrib.git;a=tree;f=rtorrent).
  * [Lunar-Linux](http://www.lunar-linux.org/) : in the moonbase; to install just `lin rtorrent`
  * [Sourcemage GNU/Linux](http://sourcemage.org/) : do a `cast rtorrent` or `cast libtorrent`
