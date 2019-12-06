@@ -3,7 +3,7 @@
 ## Syntax
 
 ```
-execute={command,arg1,arg2,...}
+execute2={command,arg1,arg2,...}
 ```
 This will execute the external command with arguments arg1,arg2,.... It will throw an error if the exit status is not 0, and return 0 itself otherwise. 
 
