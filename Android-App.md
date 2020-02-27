@@ -6,3 +6,9 @@ The mobile app itself is available from [Play Store](https://play.google.com/sto
 
 ### Configuration
 The mobile app's configuration is shown on the video in the Play Store. For `rtremote` configuration see short HOWTO [here](https://github.com/Trogious/rtremote).
+
+***
+
+
+![rtorrent remote screenshot](https://lh3.googleusercontent.com/bSbT-GrpeGW-X9a7j7zSEI-_4TXMq2A0T1Jke3GeC413-DLw1QW-6lOLjHAT_wvrVrC3=w2400-h1200)
+
