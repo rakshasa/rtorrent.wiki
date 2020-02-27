@@ -68,6 +68,10 @@ Community documentation is available on the [rtorrent-community/rtorrent-docs](h
 
  * http://rtorrent.net/downloads/
 
+**Static Builds**
+
+ * In this [gist](https://gist.github.com/Trogious/8c506cbcecae13415c799fd2b1858085).
+
 
 ## Installation
 
