@@ -1,0 +1,8 @@
+## rtorrent remote
+This app is very fresh and therefore provides limited functionality (so far).
+
+### Download
+The mobile app itself is available from [Play Store](https://play.google.com/store/apps/details?id=net.swmud.trog.rtorrentremote). You can get the required intermediary server `rtremote` from [here](https://github.com/Trogious/rtremote).
+
+### Configuration
+The mobile app's configuration is shown on the video in the Play Store. For `rtremote` configuration see short HOWTO [here](https://github.com/Trogious/rtremote).
