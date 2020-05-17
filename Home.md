@@ -99,6 +99,7 @@ rTorrent and libTorrent packages are both available for the following operating 
  * [NetBSD](http://www.netbsd.org/) : in [pkgsrc](http://www.pkgsrc.org/); `net/rtorrent`.
  * [OpenBSD](http://www.openbsd.org/) : in ports; [net/libtorrent](http://cvsweb.openbsd.org/cgi-bin/cvsweb/ports/net/libtorrent/) and [net/rtorrent](http://cvsweb.openbsd.org/cgi-bin/cvsweb/ports/net/rtorrent/) respectively.
  * [OpenDarwin](https://en.wikipedia.org/wiki/Darwin_%28operating_system%29#OpenDarwin) : in ports; `net/libtorrent` and `net/rtorrent` respectively.
+ * [macOS](https://en.wikipedia.org/wiki/macOS) : via [HomeBrew](https://brew.sh); `brew install rtorrent`.
 
 Please report any package related problems to the package maintainers. Listing of a package here does not imply it has been tested or approved by the author.
 
