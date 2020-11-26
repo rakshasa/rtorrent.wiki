@@ -87,6 +87,7 @@ This message is caused by deleting/modifying the downloaded file after a torrent
 | ^r | Initiate hash check of torrent. Without starting to download/upload. | 
 | +/- | Change priority of torrent. | 
 | l | View log. Exit by pressing the space-bar. | 
+| L | Toggle view layout, one line per download or 3 lines per download. |
 | I | Toggle whether torrent ignores or heeds commands. | 
 | U | Clear tied to file association for torrent. | 
 | 1 | Show all downloads | 
