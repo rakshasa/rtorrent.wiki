@@ -56,11 +56,6 @@ Community documentation is available on the [rtorrent-community/rtorrent-docs](h
 
 **Stable Version**
 
- * http://rtorrent.net/downloads/libtorrent-0.13.6.tar.gz
- * http://rtorrent.net/downloads/rtorrent-0.9.6.tar.gz
-
-**Unstable Version**
-
  * http://rtorrent.net/downloads/libtorrent-0.13.8.tar.gz
  * http://rtorrent.net/downloads/rtorrent-0.9.8.tar.gz
 
