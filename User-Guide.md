@@ -185,7 +185,7 @@ The main view window lists all loaded torrents with respective status info. Exam
 **R: 0.03**  
      Share ratio. 5.1 MB uploaded makes 3% of the 161.6 MB already downloaded.
 
-**off**
+**off**  
      If the torrent has had a custom priority set (by pressing ``+``/``-``), the priority of the torrent.
 
 **NULL**  
