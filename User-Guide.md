@@ -155,7 +155,7 @@ The main view window lists all loaded torrents with respective status info. Exam
 
 ```
 *  ubuntu-5.10-install-i386.iso
-* Torrent:  161.6 /  617.2 MB Rate:   1.1 /  41.3 KB Uploaded:     5.1 MB [24%]  0d  3:09 [TI R: 0.03 NULL]
+* Torrent:  161.6 /  617.2 MB Rate:   1.1 /  41.3 KB Uploaded:     5.1 MB [24%]  0d  3:09 [TI R: 0.03 off NULL]
 *
 ```
 
@@ -184,6 +184,9 @@ The main view window lists all loaded torrents with respective status info. Exam
 
 **R: 0.03**  
      Share ratio. 5.1 MB uploaded makes 3% of the 161.6 MB already downloaded.
+
+**off**
+     If the torrent has had a custom priority set (by pressing ``+``/``-``), the priority of the torrent.
 
 **NULL**  
      If a throttle is set for this item (by pressing ``^T``), the name of that throttle, else nothing (i.e. the global throttle).
