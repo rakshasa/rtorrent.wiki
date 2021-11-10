@@ -1,3 +1,5 @@
+⚠️ Note that the application was created by a community member, and is not part of the official rTorrent project. Please file any bug reports against https://github.com/Trogious/rtremote.
+
 ## rtorrent remote
 This app is very fresh and therefore provides limited functionality (so far).
 
