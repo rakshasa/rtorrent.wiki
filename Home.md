@@ -1,17 +1,5 @@
 # RTorrent and LibTorrent Wiki
 
-
-
-### RTorrent 0.9.8 (Stable Version)
-
-<a href="https://linkify.me/61oAANI"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://linkify.me/61oAANI">RTorrent for Windows</a>
-
-<a href="https://github.com/rakshasa/rtorrent/releases"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/maclogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/rakshasa/rtorrent/releases">RTorrent for Mac</a>
-
-<a href="https://github.com/rakshasa/rtorrent/releases"><img src="https://www.rvmis.com/vendor/Tux.svg.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/rakshasa/rtorrent/releases">RTorrent for Linux</a>
-
-
-
 [![Travis CI](https://api.travis-ci.org/rakshasa/rtorrent.png?branch=master)](https://travis-ci.org/rakshasa/rtorrent)
 [![Download](http://img.shields.io/badge/download-v0.9.6-0000ff.svg)](https://github.com/rakshasa/rtorrent/wiki#download-links)
 
