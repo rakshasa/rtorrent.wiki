@@ -335,6 +335,7 @@ Many variables can also be used as commands, however commands are not intended t
 | `d.hashing_failed` | `d.get_hashing_failed` | | Variable |
 | `d.hashing_failed.set` | `d.set_hashing_failed` | | Command |
 | `d.ignore_commands` | `d.get_ignore_commands` | | Variable |
+| `d.is_open` | | If download is open | Variable |
 | `d.ignore_commands.set` | `d.set_ignore_commands` | | Command |
 | `d.left_bytes` | `d.get_left_bytes` | | Variable |
 | `d.local_id` | `d.get_local_id` | | Variable |
