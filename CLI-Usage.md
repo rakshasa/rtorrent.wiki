@@ -41,8 +41,8 @@ Download view keys:
 Report bugs to <sundell.software@gmail.com>.
 ```
 
-### Other commands not mentioned above
-Working on 0.9.8, except l which has been there since older versions.
-* l: show log
-* L: toggle compact view (table-like view, one row per torrent)
-* F: filter download list (current view) whose name contain a certain pattern
+### Other commands
+Working on 0.9.8, except `l` which has been there since older versions.
+* `l`: show log
+* `L`: toggle compact view (table-like view, one row per torrent)
+* `F`: filter download list (current view) whose name contain a certain pattern
