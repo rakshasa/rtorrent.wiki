@@ -56,8 +56,8 @@ Community documentation is available on the [rtorrent-community/rtorrent-docs](h
 
 **Stable Version**
 
- * http://rtorrent.net/downloads/libtorrent-0.13.8.tar.gz
- * http://rtorrent.net/downloads/rtorrent-0.9.8.tar.gz
+ * https://github.com/rakshasa/rtorrent-archive/raw/master/libtorrent-0.13.8.tar.gz
+ * https://github.com/rakshasa/rtorrent-archive/raw/master/rtorrent-0.9.8.tar.gz
 
 **All Versions**
 
