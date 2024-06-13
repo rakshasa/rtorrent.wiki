@@ -69,6 +69,6 @@ Number of unchoked upload / download peers regulated on a group basis.
 
 `(d.group)` : index of the choke group
 
-`(d.group.name)` : name  of the choke group
+`(d.group.name)` : expected to be name of the choke group, but currently index.
 
 `(d.group.set,<cg_index>)` : assign a download to a choke group
