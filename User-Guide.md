@@ -50,10 +50,10 @@ To fix this, you may also toggle the flow control in screen with ^a ^f until scr
 
 | Shortcut | Description |
 | ------------- | ------------- |
-| a/s/d | Increase the upload throttle by 1/5/50 KB. | 
-| z/x/c | Decrease the upload throttle by 1/5/50 KB. | 
-| A/S/D | Increase the download throttle by 1/5/50 KB. | 
-| Z/X/C | Decrease the download throttle by 1/5/50 KB. | 
+| a/s/d | Increase the upload throttle by 5/50/500 KB. | 
+| z/x/c | Decrease the upload throttle by 5/50/500 KB. | 
+| A/S/D | Increase the download throttle by 5/50/500 KB. | 
+| Z/X/C | Decrease the download throttle by 5/50/500 KB. | 
 
 Note that all throttling is applied globally and not per torrent.
 
