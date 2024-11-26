@@ -1,7 +1,7 @@
 **Contents**
 
  * [Installing](#installing)
-   * [Building Building from stable release tarballs](#building-from-stable-release-tarballs)
+   * [Building from stable release tarballs](#building-from-stable-release-tarballs)
    * [Building from source](#building-from-source)
    * [Non-blocking hostname lookup in curl](#non-blocking-hostname-lookup-in-curl)
  * [Compilation Help](#compilation-help)
