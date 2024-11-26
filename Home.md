@@ -1,14 +1,12 @@
 # RTorrent and LibTorrent Wiki
 
-<!-- [![Travis CI](https://api.travis-ci.org/rakshasa/rtorrent.png?branch=master)](https://travis-ci.org/rakshasa/rtorrent) -->
 [![Download](http://img.shields.io/badge/download-v0.9.8-0000ff.svg)](https://github.com/rakshasa/rtorrent/wiki#download-links)
 
 The **rTorrent** bittorrent client uses ncurses and is ideal for use with [tmux](https://tmux.github.io/), [screen](http://www.gnu.org/software/screen/) or  [dtach](http://dtach.sourceforge.net/). Alternatively, version 0.9.7+ has a [[built-in daemon mode|Daemon_Mode]] disabling the user interface, so you can only control it via XMLRPC. It supports saving of sessions, allows the user to add/remove torrents, and much more.
 
-Community documentation is available on the [rtorrent-community/rtorrent-docs](https://github.com/rtorrent-community/rtorrent-docs) repository and on [ReadTheDocs](https://rtorrent-docs.readthedocs.io/en/latest/).
+Community documentation is available on the [rtorrent-docs](https://github.com/kannibalox/rtorrent-docs) repository and on [ReadTheDocs](https://kannibalox.github.io/rtorrent-docs/).
 
-:busts_in_silhouette: :pencil: | This wiki is editable by any GitHub user, and thus the often-expressed wish for a complete and current manual depends on *YOU*. See [Mastering Wikis](https://guides.github.com/features/wikis/) and [Mastering Markdown](https://guides.github.com/features/mastering-markdown/), it's *NOT* :rocket: science. :wink: <br /><br /> The [[TODO]] page has a list of pending work items. See [[About this Wiki…|WikiAbout]] for more information on how you can contribute, and the structure of this wiki (i.e. where to put things).
----: | :---
+:busts_in_silhouette: :pencil: | This wiki is editable by any GitHub user, and thus the often-expressed wish for a complete and current manual depends on *YOU*. See [Mastering Wikis](https://guides.github.com/features/wikis/) and [Mastering Markdown](https://guides.github.com/features/mastering-markdown/), it's *NOT* :rocket: science. :wink: The [[TODO]] page has a list of pending work items.
 
 [Donate](https://rakshasa.github.io/rtorrent/donate.html) to help keep the creators working on this project.
 
@@ -20,8 +18,6 @@ Community documentation is available on the [rtorrent-community/rtorrent-docs](h
  * [Installation](#installation)
  * [Packages](#packages)
  * [Disclaimer](#disclaimer)
- * [Stuff](#stuff)
-
 
 ## User's Manual
  * the [[User Guide|User-Guide]] explains how to use the ‘curses’ UI, and what the displayed information actually means.
@@ -51,29 +47,28 @@ Community documentation is available on the [rtorrent-community/rtorrent-docs](h
  * List of [[Known Issues|Issues]]
  * List of [[Todos|TODO]]
 
-
 ## Download Links
 
-**Stable Version**
+### Release Source Code
 
+#### Stable
  * https://github.com/rakshasa/rtorrent-archive/raw/master/libtorrent-0.13.8.tar.gz
  * https://github.com/rakshasa/rtorrent-archive/raw/master/rtorrent-0.9.8.tar.gz
 
-**All Versions**
+### All versions
+ * https://rakshasa.github.io/rtorrent/
 
- * http://rtorrent.net/downloads/
-
-**Static Builds**
+### Static Builds
 
  * In this [gist](https://gist.github.com/Trogious/8c506cbcecae13415c799fd2b1858085).
-
 
 ## Installation
 
 See the [[Installing]] wiki page for more information on how to compile it, or check the [[Docker]] wiki page for a quick deploy.
 
-
 ## Packages
+
+Please report any package related problems to the package maintainers. Listing of a package here does not imply it has been tested or approved by the author.
 
 rTorrent and libTorrent packages are both available for the following operating systems and distributions:
 
@@ -96,15 +91,12 @@ rTorrent and libTorrent packages are both available for the following operating 
  * [OpenDarwin](https://en.wikipedia.org/wiki/Darwin_%28operating_system%29#OpenDarwin) : in ports; `net/libtorrent` and `net/rtorrent` respectively.
  * [macOS](https://en.wikipedia.org/wiki/macOS) : via [HomeBrew](https://brew.sh); `brew install rtorrent`.
 
-Please report any package related problems to the package maintainers. Listing of a package here does not imply it has been tested or approved by the author.
-
 
 ## Disclaimer
 
-This is not the same ``libtorrent`` project as the one used by *Deluge* and some other clients.
+rTorrent's `libtorrent` is not the same project as the one used by Deluge and some other clients.
 If you want to be precise and avoid confusion, refer to *this project's*
-library as ``libtorrent-rakshasa``, and the other one's as ``libtorrent-rasterbar``.
-
+library as [``libtorrent-rakshasa``](https://github.com/rakshasa/libtorrent/), and the other one as [``libtorrent-rasterbar``](https://www.libtorrent.org/).
 
 ## Stuff
 
