@@ -1,6 +1,6 @@
 # RTorrent and LibTorrent Wiki
 
-[![Download](http://img.shields.io/badge/download-v0.9.8-0000ff.svg)](https://github.com/rakshasa/rtorrent/wiki#download-links)
+[![Download](https://img.shields.io/badge/download-v0.15.6-0000ff.svg)](https://github.com/rakshasa/rtorrent/wiki#download-links)
 
 The **rTorrent** bittorrent client uses ncurses and is ideal for use with [tmux](https://tmux.github.io/), [screen](http://www.gnu.org/software/screen/) or  [dtach](http://dtach.sourceforge.net/). Alternatively, version 0.9.7+ has a [[built-in daemon mode|Daemon_Mode]] disabling the user interface, so you can only control it via XMLRPC. It supports saving of sessions, allows the user to add/remove torrents, and much more.
 
@@ -52,8 +52,7 @@ Community documentation is available on the [rtorrent-docs](https://github.com/k
 ### Release Source Code
 
 #### Stable
- * https://github.com/rakshasa/rtorrent-archive/raw/master/libtorrent-0.13.8.tar.gz
- * https://github.com/rakshasa/rtorrent-archive/raw/master/rtorrent-0.9.8.tar.gz
+ * https://github.com/rakshasa/rtorrent/releases/latest
 
 ### All versions
  * https://rakshasa.github.io/rtorrent/
