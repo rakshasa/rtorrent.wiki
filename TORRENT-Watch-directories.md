@@ -7,6 +7,8 @@ Introduction
 To load torrent files dropped into special folders (by direct download, DropBox, ``scp``, ``sshfs``, and so on),
 you can extend your configuration with scheduled checks trying to load new files from these folders.
 
+This will auto-load all files in specified directory.  This occurs on a schedule.
+
 Watch Directory Schedules
 -------------------------
 
