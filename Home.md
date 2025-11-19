@@ -1,6 +1,6 @@
 # RTorrent and LibTorrent Wiki
 
-[![Download](https://img.shields.io/badge/download-v0.16.0-0000ff.svg)](https://github.com/rakshasa/rtorrent/wiki#download-links)
+[![Download](https://img.shields.io/badge/download-v0.16.2-0000ff.svg)](https://github.com/rakshasa/rtorrent/wiki#download-links)
 
 The **rTorrent** bittorrent client uses ncurses and is ideal for use with [tmux](https://tmux.github.io/), [screen](http://www.gnu.org/software/screen/) or  [dtach](http://dtach.sourceforge.net/). Alternatively, version 0.9.7+ has a [[built-in daemon mode|Daemon_Mode]] disabling the user interface, so you can only control it via XMLRPC. It supports saving of sessions, allows the user to add/remove torrents, and much more.
 
@@ -96,6 +96,25 @@ rTorrent and libTorrent packages are both available for the following operating 
 rTorrent's `libtorrent` is not the same project as the one used by Deluge and some other clients.
 If you want to be precise and avoid confusion, refer to *this project's*
 library as [``libtorrent-rakshasa``](https://github.com/rakshasa/libtorrent/), and the other one as [``libtorrent-rasterbar``](https://www.libtorrent.org/).
+
+## 
+
+Other related repositories
+
+https://github.com/rakshasa?tab=repositories
+
+https://github.com/rakshasa/libtorrent
+https://github.com/rakshasa/rtorrent
+https://github.com/rakshasa/rtorrent-archive
+https://github.com/rakshasa/rtorrent-docker
+https://github.com/rakshasa/rtorrent-cli
+https://github.com/rakshasa/rtgui
+https://github.com/rakshasa/rtorrent-vagrant
+https://github.com/rakshasa/rtorrent-doc
+https://github.com/rakshasa/bencode-go
+https://github.com/rakshasa/rbedit
+
+
 
 ## Stuff
 
