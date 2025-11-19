@@ -104,16 +104,15 @@ Other related repositories
 [rakshasa repositories](https://github.com/rakshasa?tab=repositories)
 
 [libtorrent](https://github.com/rakshasa/libtorrent)
-https://github.com/rakshasa/rtorrent
-https://github.com/rakshasa/rtorrent-archive
-https://github.com/rakshasa/rtorrent-docker
-https://github.com/rakshasa/rtorrent-cli
-https://github.com/rakshasa/rtgui
-https://github.com/rakshasa/rtorrent-vagrant
-https://github.com/rakshasa/rtorrent-doc
-https://github.com/rakshasa/bencode-go
-https://github.com/rakshasa/rbedit
-
+[rtorrent](https://github.com/rakshasa/rtorrent)
+[rtorrent-archive](https://github.com/rakshasa/rtorrent-archive)
+[rtorrent-docker](https://github.com/rakshasa/rtorrent-docker)
+[rtorrent-cli](https://github.com/rakshasa/rtorrent-cli)
+[rtgui](https://github.com/rakshasa/rtgui)
+[rtorrent-vagrant](https://github.com/rakshasa/rtorrent-vagrant)
+[rtorrent-doc](https://github.com/rakshasa/rtorrent-doc)
+[bencode-go](https://github.com/rakshasa/bencode-go)
+[rbedit](https://github.com/rakshasa/rbedit)
 
 
 ## Stuff
