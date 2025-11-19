@@ -101,9 +101,9 @@ library as [``libtorrent-rakshasa``](https://github.com/rakshasa/libtorrent/), a
 
 Other related repositories
 
-https://github.com/rakshasa?tab=repositories
+[rakshasa repositories](https://github.com/rakshasa?tab=repositories)
 
-https://github.com/rakshasa/libtorrent
+[libtorrent](https://github.com/rakshasa/libtorrent)
 https://github.com/rakshasa/rtorrent
 https://github.com/rakshasa/rtorrent-archive
 https://github.com/rakshasa/rtorrent-docker
