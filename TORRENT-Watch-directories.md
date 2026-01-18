@@ -65,7 +65,7 @@ Inotify
 On Linux and using v0.9.7+, you may use inotify to watch a directory, and the provided command is called with the the full path of new files as the first argument. Use `method.insert` to define more complex multi-command inotify handlers, or when you want to pass additional parameters to a handler command.
 
 ```ini
-directory.watch.added = "~/Download/watch/", load.start
+directory.watch.added = "/home/USERNAME/Download/watch/", load.start
 ```
 
 Here is an example using inotify to watch multiple directories and move the files to a different subdirectory based on the watch directory. It will also set the rutorrent category to match the watch directory. 
