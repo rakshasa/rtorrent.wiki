@@ -1,129 +1,102 @@
-# Scripting Guide: Understanding Parentheses and Braces Syntax
+# Scripting: Parentheses and Braces Syntax
 
 
-In modern rTorrent versions, the configuration syntax has evolved away from legacy, comma-separated string commands and complex quote-escaping (`\"`). Instead, it uses a programmatic, expression-based parser. 
-
-Two of the most critical structural elements in this modern syntax are parentheses `(...)` and braces `{...}`. While they may look similar, they serve entirely distinct purposes in how the engine interprets, parses, and executes configuration logic.
+Configuration commands use parentheses `(...)` and braces `{...}` to bypass string wrapper parsing, eliminating outer quotation marks and backslash escaping.
 
 
----
+## At a Glance
+
+* **`(...)`** instantiates an internal `torrent::Object` with a function flag for runtime evaluation and command execution.
+* **`((...))`** escapes the function object when passing it directly as an argument to commands like `method.set_key`, `schedule`, and event triggers.
+* **`{...}`** constructs a list object.
+* **`{(...)}`** wraps and escapes embedded function objects so you do not need to individually double-quote or double-parenthesize each nested function block.
+
 
 ## 1. Parentheses `(...)` — Functional Evaluation
 
 
-Parentheses are the foundational building blocks of rTorrent's programming logic. They are used to **call functions, evaluate expressions, and dynamically resolve data fields**.
+### Behavior
+
+* Automatically generates a key/args dictionary structure (`torrent::Object`).
+* Resolves method strings and tracks down variables on the fly.
+* Directs sequential logic via conditional keywords (`branch`, `if`).
 
 
-### Key Rules and Behavior
+### Detailed Explanation
 
-* **Immediate Execution**: When the engine encounters `(method, arg1, arg2)`, it immediately executes that method with the provided arguments.
+The configuration engine evaluates everything inside a single parenthesis block `(cmd, ...)` as a dynamic instruction. Instead of interpreting the contents as raw text strings, rTorrent flags the block internally as an executable unit. 
 
-* **Dynamic Resolution**: Variables and data fields are resolved on the fly. For instance, `(d.base_path)` executes a data lookup and returns the actual directory string of the target torrent.
-
-* **Double Parentheses `((...))`**: Used at the root level of a configuration command (such as `schedule` or `method.set_key`). This signals to the engine that the entire block is a programmatic expression, allowing you to use commas as argument separators without wrapping the block in quotation marks.
-
-
-### Common Use Cases
-
-* Fetching download properties (`(d.name)`, `(d.size_bytes)`).
-
-* Conditional logic statements (`if`, `and`, `or`, `not`).
-
-* Setting configuration options or statuses dynamically.
+When configuring hooks or automated tasks, you often need to pass functions as arguments to other commands (like `method.set_key` or `schedule`). Writing these loops as double parentheses `((...))` escapes the inner function block. This signals to the root parser that the commas belong to the argument list of the nested function, rather than splitting the parent command prematurely. This mechanism is the preferred and clean way to pass functional logic without wrapping text in quotation marks.
 
 
 ### Examples
 
-
-**Root-Level Double Parentheses (No Quotes Required):**
-
 ```ini
-method.set_key = event.download.finished, clear_label, ((d.custom.set, label, ))
-```
+# Depth-2 double parentheses escape the method, bypassing outer quotes entirely
+method.set_key = event.download.finished, clear_label, ((d.custom.set, label, ""))
 
-
-**Conditional Logic (`if` statement evaluation):**
-
-```ini
-# Checks if the 'incomplete' custom variable is set to 1
+# Expression checks status and falls back to true condition
 (if, (d.custom, incomplete), (d.custom.set, incomplete, 0))
 ```
 
 
----
-
-## 2. Braces `{...}` — Literal Argument Arrays
+## 2. Braces `{...}` — List Objects and Advanced Escaping
 
 
-Braces are used strictly for **argument grouping and array construction**. They are heavily utilized when passing instructions to external system processes or handling text blocks where rTorrent's standard comma-parsing needs to be bypassed.
+### Behavior
+
+* **`{...}`** builds a native list object containing literal strings or distinct argument tokens.
+* **`{(...)}`** acts as a structural wrapper that escapes embedded function blocks, preventing the parser from breaking up inner function commas.
 
 
-### Key Rules and Behavior
+### Detailed Explanation
 
-* **Literal Comma Interpretation**: Inside braces `{...}`, commas do not trigger rTorrent function separation. Instead, they act as delimiters separating literal text tokens within a single array.
+Braces are strictly used for grouping items into a list object. Inside a basic brace vector `{item1, item2}`, commas do not trigger rTorrent functions; they serve as list element dividers. This is primarily used to isolate command flags sent straight to the operating system execution vector.
 
-* **Process Isolation**: When used with execution methods, braces bundle arguments into a safe array passed directly to the operating system's execution vector (e.g., `execve`). This avoids spawning an intermediate system shell and mitigates command injection risks.
+Combining braces and parentheses into the **`{(...)}`** syntax provides an elegant alternative for handling complex event bindings. Wrapping your logical conditions and actions inside a brace-escaped block allows you to nest multiple standard function objects freely. This structure guarantees that rTorrent treats the entire expression as a contained sequence of executable actions, completely eliminating the need to double-quote or double-parenthesize every single inner function object manually.
 
-* **No Functional Execution**: You cannot execute an rTorrent method natively inside braces; they hold data or arguments, not active commands.
-
-
-### Common Use Cases
-
-* Passing a precise list of flags and paths to external commands (`execute`, `execute2`).
-
-* Grouping multi-word text strings without utilizing quotation marks.
-
-
-### Examples
-
-
-**Safely Grouping Shell Arguments:**
-
-```ini
-# The system processes 'rm', '-rf', and '--' as isolated array elements
-execute = {rm, -rf, --, /downloads/corrupted_file.torrent}
-```
-
-
----
 
 ## Structural Comparison
 
-
-| Syntax Feature | Parentheses `(...)` | Braces `{...}` |
+| Feature | Parentheses `(...)` | Braces `{...}` |
 | :--- | :--- | :--- |
-| **Primary Purpose** | Method/Function Evaluation | Array Construction / Token Grouping |
-| **Comma Behavior** | Delimits active program arguments | Delimits literal text items |
-| **Data Resolution** | Resolves dynamically `(d.base_path)` | Treats contents as literal elements |
-| **Execution** | Triggers an rTorrent function immediately | Holds data to be passed to another method |
+| **Parser Type** | `torrent::Object` (with Function Flag) | List Object Vector |
+| **Comma Action** | Splits program method arguments | Splits list object tokens |
+| **Evaluation** | Evaluates and updates data dynamically | Treats contents as raw literal values |
 
 
----
-
-## Combining Both: Advanced Syntax Nesting
+## Syntax Evolution: Old Style vs. New Style
 
 
-When building robust automation hooks, you will frequently need to combine both syntaxes. The rule of thumb is: **Use parentheses to drive the logic and rTorrent data resolution, and use braces to wrap the final payload destined for the external system.**
+### Old Style (Legacy String & Quote Escaping)
 
-
-### Scenario: Conditional File Deletion On Erase
-
-Consider a workflow where rTorrent must check if a custom attribute (`incomplete`) is set. If true, it should invoke the system `rm` command to safely wipe the target directory using its dynamically resolved path.
-
-
-#### Approach A: Modern Parenthesis-Only Array Syntax
-
-In the latest configuration engine, root double parentheses `((...))` allow you to flatten the array entirely, treating commas as pure program arguments without needing braces:
+The legacy configuration relies heavily on string wrapper passing. This forces nested arguments into multiple layers of outer quotation marks and escaped inner quotes (`\"`), which are error-prone and harder to parse:
 
 ```ini
-method.set_key = event.download.erased, rm_files, ((if, (d.custom, incomplete), (execute2, rm, -rf, --, (d.base_path))))
+schedule = foo, 0, 10, "load.start=~/Download/watch_old/*.torrent,\"d.custom.set=incomplete,1\""
+method.set_key=event.download.finished, cldvar,"branch=d.custom=incomplete,\"d.custom.set=incomplete,0\""
+method.set_key=event.download.erased, rm_files,"branch=d.custom=incomplete,\"execute={rm,-rf,--,\$d.base_path=}\""
+method.set_key=event.download.erased, rm_torrent_files,"branch=d.custom=incomplete,d.delete_tied="
 ```
 
 
-#### Approach B: Mixed Parenthesis and Brace Array Syntax
+### New Style (Pure Parenthesis Tree / Escaped Functions)
 
-If you are passing complex strings or wish to explicitly encapsulate the system command array inside the logical block, you nest the braces inside the evaluation parentheses:
+The preferred, modern alternative drops all quotation marks entirely. By leveraging parenthetical evaluation arrays, function blocks are safely escaped as deep arguments. Note that variables must also be cleanly escaped as functional blocks (e.g., `((d.base_path))`) inside the deepest execution layers:
 
 ```ini
-method.set_key = event.download.erased, rm_files, ((if, (d.custom, incomplete), (execute2, {rm, -rf, --}, (d.base_path))))
+schedule = foo, 0, 10, ((load.start, ~/Download/watch_old/*.torrent, ((d.custom.set, incomplete, 1)) ))
+method.set_key = event.download.finished, cldvar, ((branch, ((d.custom, incomplete)), ((d.custom.set, incomplete, 0)) ))
+method.set_key = event.download.erased, rm_files, ((branch, ((d.custom, incomplete)), ((execute, rm, -rf, --, ((d.base_path)) )) ))
+method.set_key = event.download.erased, rm_torrent_files, ((branch, ((d.custom, incomplete)), ((d.delete_tied)) ))
+```
+
+
+### Preferred Approach: Function List Containment `{(...)}`
+
+Instead of handling complex multi-layered parenthesis escapes for inner commands and paths, you can pass the logic block as a **list containing a function**. This acts as a robust literal shield, completely removing the need to escape the deepest arguments or variables (allowing you to use a flat `(d.base_path)` call cleanly):
+
+```ini
+# Passes the block as a list-wrapped function, preventing argument parsing issues inside the shell command
+method.set_key = event.download.erased, rm_files, {(branch, ((d.custom, incomplete)), ((execute, rm, -rf, --, (d.base_path) )) )}
 ```
