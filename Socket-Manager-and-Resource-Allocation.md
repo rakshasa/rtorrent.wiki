@@ -68,10 +68,10 @@ Allocation to other categories result in `generic` receiving less than `generic 
 
 ```ini
 # Increase allocation to the files category, e.g. if max_open is 16k it would be 2048.
-system.sockets.files.min_alloc.set = 4096
-system.sockets.adjust_alloc = 
+system.sockets.files.min_alloc.set=4096
+system.sockets.adjust_alloc=
 
 # Restrict to 512 if you have mostly single-file torrents and want more peer connections.
-system.sockets.files.max_alloc.set = 512
-system.sockets.adjust_alloc = 
+system.sockets.files.max_alloc.set=512
+system.sockets.adjust_alloc=
 ```
