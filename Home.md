@@ -28,6 +28,7 @@ Community documentation is available on the [rtorrent-docs](https://github.com/k
    * [[Tor Proxying|Tor-based-Proxying-Guide]]
    * [[Using DHT|Using-DHT]]
    * [[Using XMLRPC with rTorrent|RPC-Setup-XMLRPC]]
+   * [[Socket Categories|Socket-Manager-and-Resource-Allocation]]
    * [[Performance Tuning|Performance-Tuning]]
    * [[Favoring one group of torrents over the rest of them|Favoring-group-of-torrents]]
    * [[Auto-Scraping|Auto-Scraping]]
