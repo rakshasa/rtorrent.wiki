@@ -25,6 +25,7 @@ Community documentation is available on the [rtorrent-docs](https://github.com/k
    * [[rTorrent Configuration Template|CONFIG-Template]]
    * [[Watch Directories|TORRENT-Watch-directories]]
    * [[Ratio Handling|RTorrentRatioHandling]]
+   * [[Proxy Configuration|Proxy-Configuration]]
    * [[Tor Proxying|Tor-based-Proxying-Guide]]
    * [[Using DHT|Using-DHT]]
    * [[Using XMLRPC with rTorrent|RPC-Setup-XMLRPC]]
