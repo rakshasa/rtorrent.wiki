@@ -13,6 +13,7 @@ Community documentation is available on the [rtorrent-docs](https://github.com/k
 **Page Contents**
 
  * [User's Manual](#users-manual)
+ * [Modernized Configuration and Commands](#modernized-configuration-and-commands)
  * [Other Information](#other-information)
  * [Download Links](#download-links)
  * [Installation](#installation)
@@ -42,6 +43,14 @@ Community documentation is available on the [rtorrent-docs](https://github.com/k
    * [[Using initial seeding|Using-initial-seeding]]
  * the [[Scripting Guide|Scripting-Guide]] allows ‘power users’ to extend rTorrent's configuration with more complex logic, and control it remotely via XMLRPC.
  * the [[Vagrant|Vagrant]] repository allows easy creation of a test environment for the client.
+
+## Modernized Configuration and Commands
+
+In preparation for `1.0` release, a lot of commands are being updated. Below are some wiki pages for the changes.
+
+ * [[Protocol Encryption Configuration|Protocol-Encryption-Configuration]]
+ * [[Socket Manager and Resource Allocation|Socket-Manager-and-Resource-Allocation]]
+ * [[Parentheses and Braces Syntax|Parentheses-and-Braces-Syntax]]
 
 
 ## Other Information
