@@ -79,7 +79,7 @@ network.receive_buffer.size.set =  4M
 network.send_buffer.size.set    = 12M
 
 # Preloading a piece of a file. Default: `0` Possible values: `0` (Off) , `1` (Madvise) , `2` (Direct paging).
-pieces.preload.type.set = 2
+pieces.preload.type.set = 1
 #pieces.preload.min_size.set = 262144
 #pieces.preload.min_rate.set = 5120
 
@@ -166,7 +166,8 @@ When a piece is to be uploaded to a peer it can preload the piece of the file be
 `pieces.preload.type` Default: `0`. Possible values:
 - `0` = off: it doesn't do any.
 - `1` = Madvise: it calls 'madvise' on the file for the specific mmap'ed memory range, which tells the kernel to load it in memory when it gets around to it. Which is hopefully before we write to the network socket.
-- `2` = Direct paging: we 'touch' each file page in order to force the kernel to load it into memory. This can help if you're dealing with very large number of peers and large/many files, especially in a low-memory setting, as you can avoid thrashing the disk where loaded file pages get thrown out before they manage to get sent.
+- `2` = Direct paging: we 'touch' each file page in order to force the kernel to load it into memory. This can help if you're dealing with very large number of peers and large/many files, especially in a low-memory setting, as you can avoid thrashing the disk where loaded file pages get thrown out before they manage to get sent.  
+Direct paging is to be used only if madvise isn't available on your system. [#1428 (comment)](https://github.com/rakshasa/rtorrent/issues/1428#issuecomment-2987070070)
 
 Related settings:
 ```ini
