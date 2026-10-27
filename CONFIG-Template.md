@@ -45,7 +45,6 @@ from files in a ``config.d`` directory.
 # for an up-to-date version.
 #############################################################################
 
-
 ## Instance layout (base paths)
 method.insert = cfg.basedir,  private|const|string, (cat,"/home/USERNAME/rtorrent/")
 method.insert = cfg.download, private|const|string, (cat,(cfg.basedir),"download/")
@@ -53,7 +52,6 @@ method.insert = cfg.logs,     private|const|string, (cat,(cfg.basedir),"log/")
 method.insert = cfg.logfile,  private|const|string, (cat,(cfg.logs),"rtorrent-",(system.time),".log")
 method.insert = cfg.session,  private|const|string, (cat,(cfg.basedir),".session/")
 method.insert = cfg.watch,    private|const|string, (cat,(cfg.basedir),"watch/")
-
 
 ## Create instance directories
 execute.throw = sh, -c, (cat,\
@@ -63,17 +61,14 @@ execute.throw = sh, -c, (cat,\
     "\"",(cfg.watch),"/load\" ",\
     "\"",(cfg.watch),"/start\" ")
 
-
 ## Listening port for incoming peer traffic (fixed; you can also randomize it)
 network.listen.port.range.set = 50000-50000
 network.listen.port.random.set = no
-
 
 ## Tracker-less torrent and UDP tracker support
 ## (conservative settings for 'private' trackers, change for 'public')
 dht.mode.set = disable
 protocol.pex.set = no
-
 
 ## Peer settings
 throttle.max_uploads.set = 100
@@ -95,7 +90,6 @@ trackers.numwant.set = 80
 #protocol.encryption.set = handshake_prefer, stream_deny
 #protocol.encryption.set = handshake_require, stream_prefer
 
-
 ## Limits for file handle resources, this is optimized for
 ## an `ulimit` of 1024 (a common default). You MUST leave
 ## a ceiling of handles reserved for rTorrent's internal needs!
@@ -107,15 +101,12 @@ trackers.numwant.set = 80
 pieces.memory.max.set = 1800M
 network.xmlrpc.size_limit.set = 4M
 
-
 ## Basic operational settings (no need to change these)
 session.path.set = (cat, (cfg.session))
 directory.default.set = (cat, (cfg.download))
 log.execute = (cat, (cfg.logs), "execute.log")
 #log.xmlrpc = (cat, (cfg.logs), "xmlrpc.log")
-execute.nothrow = sh, -c, (cat, "echo >",\
-    (session.path), "rtorrent.pid", " ",(system.pid))
-
+execute.nothrow = sh, -c, (cat, "echo >", (session.path), "rtorrent.pid", " ", (system.pid))
 
 ## Other operational settings (check & adapt)
 system.umask.set = 0027
@@ -140,13 +131,11 @@ method.insert = d.data_path, simple,\
         (cat, (d.directory), /, (d.name))"
 method.insert = d.session_file, simple, "cat=(session.path), (d.hash), .torrent"
 
-
 ## Watch directories (add more as you like, but use unique schedule names)
 ## Add torrent
 schedule = watch_load, 11, 10, ((load.verbose, (cat, (cfg.watch), "load/*.torrent")))
 ## Add & download straight away
 schedule = watch_start, 10, 10, ((load.start_verbose, (cat, (cfg.watch), "start/*.torrent")))
-
 
 ## Run the rTorrent process as a daemon in the background
 ## (and control via XMLRPC sockets)
@@ -154,14 +143,17 @@ schedule = watch_start, 10, 10, ((load.start_verbose, (cat, (cfg.watch), "start/
 #network.scgi.open_local = (cat,(session.path),rpc.socket)
 #execute.nothrow = chmod,770,(cat,(session.path),rpc.socket)
 
-
 ## Logging:
 ##   Levels = critical error warn notice info debug
 ##   Groups = connection_* dht_* peer_* rpc_* storage_* thread_* tracker_* torrent_*
 print = (cat, "Logging to ", (cfg.logfile))
+
 log.open_file = "log", (cfg.logfile)
+
+log.add_output = "errors", "log"
 log.add_output = "events", "log"
 #log.add_output = "tracker_debug", "log"
+#log.add_output = "tracker_requests", "log"
 
 ### END of rtorrent.rc ###
 ```
